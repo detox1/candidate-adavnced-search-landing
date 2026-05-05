@@ -1,0 +1,179 @@
+:root {
+  --bg: #f7f7f2;
+  --bg-shape: #ebe9dc;
+  --surface: #fffef9;
+  --text: #1f1f1b;
+  --muted: #5b5a52;
+  --line: #dbd7c7;
+  --accent: #1f5f45;
+  --accent-strong: #174c37;
+  --shadow: 0 16px 40px rgba(31, 31, 27, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+  min-height: 100%;
+}
+
+.page-bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(1200px 500px at -10% -10%, var(--bg-shape), transparent 60%),
+    radial-gradient(1200px 500px at 110% 0%, #e6efe6, transparent 65%),
+    linear-gradient(180deg, #faf9f4 0%, var(--bg) 100%);
+  z-index: -1;
+}
+
+.header {
+  max-width: 1100px;
+  margin: 2rem auto 1rem;
+  padding: 0 1rem;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+  letter-spacing: 0.01em;
+}
+
+.header p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.navbar {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.nav-item {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--text);
+  padding: 0.52rem 0.78rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.nav-item:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.nav-item.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.content {
+  max-width: 1100px;
+  margin: 1rem auto 2rem;
+  padding: 0 1rem;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  animation: fadeIn 220ms ease;
+}
+
+.doc-card h2 {
+  margin-top: 0;
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+}
+
+.doc-body {
+  line-height: 1.6;
+}
+
+.doc-body h1,
+.doc-body h2,
+.doc-body h3,
+.doc-body h4 {
+  margin-top: 1.25rem;
+  margin-bottom: 0.45rem;
+}
+
+.doc-body p,
+.doc-body li {
+  color: #2e2d29;
+}
+
+.doc-body table {
+  width: 100%;
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+}
+
+.doc-body th,
+.doc-body td {
+  border: 1px solid var(--line);
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.doc-body pre {
+  overflow-x: auto;
+  background: #f1f2eb;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.75rem;
+}
+
+.doc-body code {
+  background: #f1f2eb;
+  border-radius: 4px;
+  padding: 0.1rem 0.25rem;
+}
+
+.doc-body pre code {
+  background: transparent;
+  padding: 0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .header {
+    margin-top: 1.2rem;
+  }
+
+  .doc-card {
+    border-radius: 12px;
+    padding: 0.95rem;
+  }
+
+  .nav-item {
+    font-size: 0.86rem;
+  }
+}
